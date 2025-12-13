@@ -5,11 +5,10 @@
 <title>نفذ الشروط</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <style>
-/* نفس التنسيقات السابقة تماماً */
 * { box-sizing: border-box; margin:0; padding:0; }
 body {
   font-family: 'Tahoma', sans-serif;
-  background: linear-gradient(270deg, #0a0a0a, #2b0040, #4b0082, #0a0a0a);
+  background: linear-gradient(270deg, #0a0a0a, #330000, #550000, #0a0a0a);
   background-size: 800% 800%;
   animation: gradientBG 20s ease infinite;
   color: white;
@@ -32,39 +31,40 @@ body {
   background: rgba(0,0,0,0.75);
   border-radius: 20px;
   padding: 25px;
-  box-shadow: 0 0 35px #cc33ff, 0 0 60px #9933ff inset;
+  box-shadow: 0 0 35px #ff0000, 0 0 60px #ff0000 inset;
   animation: glow 3s ease-in-out infinite alternate;
 }
 @keyframes glow {
-  0% { box-shadow: 0 0 25px #cc33ff, 0 0 50px #9933ff inset; }
-  50% { box-shadow: 0 0 45px #ff66ff, 0 0 80px #cc33ff inset; }
-  100% { box-shadow: 0 0 25px #cc33ff, 0 0 50px #9933ff inset; }
+  0% { box-shadow: 0 0 25px #ff0000, 0 0 50px #ff0000 inset; }
+  50% { box-shadow: 0 0 45px #ff5500, 0 0 80px #ff0000 inset; }
+  100% { box-shadow: 0 0 25px #ff0000, 0 0 50px #ff0000 inset; }
 }
 
 .top-image-container {
   width: 100%;
-  height: auto;
-  max-height: 50vh;
+  height: auto; /* ارتفاع ديناميكي */
+  max-height: 50vh; /* أقصى ارتفاع: نصف ارتفاع الشاشة */
   border-radius: 15px;
   margin-bottom: 20px;
   overflow: hidden;
-  box-shadow: 0 0 25px #cc33ff, 0 0 35px #ff66ff inset;
+  box-shadow: 0 0 25px #ff0000, 0 0 35px #ff5500 inset;
   animation: pulse 2s infinite alternate;
 }
 
 .top-image-container img {
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: contain; /* تظهر الصورة بالكامل بدون قطع */
   display: block;
   transition: transform 0.5s ease;
 }
 
+
 h2 {
   font-size: 22px;
   margin-bottom: 15px;
-  color: #cc66ff;
-  text-shadow: 0 0 10px #ff99ff, 0 0 20px #cc33ff;
+  color: #ff0000;
+  text-shadow: 0 0 10px red, 0 0 20px #ff5500;
   text-align: center;
   animation: flicker 2s infinite;
 }
@@ -79,20 +79,20 @@ h2 {
   background-color: #222;
   border-radius: 12px;
   overflow: hidden;
-  box-shadow: 0 0 15px #cc33ff, 0 0 25px #ff66ff inset;
+  box-shadow: 0 0 15px #ff0000, 0 0 25px #ff5500 inset;
   margin-bottom: 25px;
 }
 .progress-bar {
   height: 100%;
   width: 0%;
-  background: linear-gradient(90deg, #cc33ff, #ff66ff, #ff99ff);
+  background: linear-gradient(90deg, #ff0000, #ff5500, #ff0000);
   transition: width 0.5s ease;
   border-radius: 12px;
   animation: progressGlow 2s infinite alternate;
 }
 @keyframes progressGlow {
-  0% { box-shadow: 0 0 10px #cc33ff, 0 0 15px #ff66ff inset; }
-  100% { box-shadow: 0 0 20px #ff66ff, 0 0 30px #ff99ff inset; }
+  0% { box-shadow: 0 0 10px #ff0000, 0 0 15px #ff5500 inset; }
+  100% { box-shadow: 0 0 20px #ff5500, 0 0 30px #ff0000 inset; }
 }
 
 .step {
@@ -106,7 +106,7 @@ h2 {
   margin: 12px auto;
   width: 100%;
   max-width: 100%;
-  box-shadow: 0 0 12px #cc33ff, 0 0 15px #ff66ff inset;
+  box-shadow: 0 0 12px #ff0000, 0 0 15px #ff5500 inset;
   opacity: 0;
   pointer-events: none;
   transform: translateY(12px);
@@ -115,10 +115,17 @@ h2 {
 }
 
 .step.active { opacity: 1; pointer-events: auto; transform: translateY(0); }
-.step.completed { border-color: #66ffcc; background-color: #141414dd; box-shadow: 0 0 20px #66ffcc; }
+.step.completed { border-color: lime; background-color: #141414dd; box-shadow: 0 0 20px lime; }
 
 .step span { text-align: right; font-size: inherit; }
 .check { font-size: 22px; animation: blink 1.5s infinite; transition: transform 0.2s ease; }
+
+.step a:active span#check1,
+.step a:active span#check2,
+.step a:active span#check3,
+.step a:active span#check4 {
+  transform: translateX(5px);
+}
 
 @keyframes blink {
   0%, 50%, 100% { opacity:1; }
@@ -126,7 +133,6 @@ h2 {
 }
 
 a { color: white; text-decoration: none; display: flex; align-items: center; width: 100%; justify-content: space-between; }
-
 .loading {
   display: inline-block;
   width: 18px;
@@ -136,13 +142,15 @@ a { color: white; text-decoration: none; display: flex; align-items: center; wid
   border-radius: 50%;
   animation: spin 1s linear infinite;
 }
+
 @keyframes spin {
   0% { transform: rotate(0deg); }
   100% { transform: rotate(360deg); }
 }
 
+
 .final-section { margin-top: 25px; }
-.final-message { font-size: 18px; margin-bottom: 12px; color: #ff99ff; text-shadow: 0 0 8px #ff99ff; text-align: center; animation: flicker 2s infinite; }
+.final-message { font-size: 18px; margin-bottom: 12px; color: red; text-shadow: 0 0 8px red; text-align: center; animation: flicker 2s infinite; }
 
 .final-buttons {
   background: #111c;
@@ -150,11 +158,11 @@ a { color: white; text-decoration: none; display: flex; align-items: center; wid
   border: 2px solid #444;
   padding: 12px 10px;
   width: 100%;
-  box-shadow: 0 0 18px #cc33ff, 0 0 25px #ff66ff inset;
+  box-shadow: 0 0 18px #ff0000, 0 0 25px #ff5500 inset;
 }
 .final-buttons a {
   display: block;
-  background-color: #333;
+  background-color: #555;
   color: white;
   padding: 14px;
   border-radius: 14px;
@@ -168,25 +176,26 @@ a { color: white; text-decoration: none; display: flex; align-items: center; wid
   text-align: center;
   max-width: 100%;
 }
-.final-buttons a.active { background-color: #9933ff; pointer-events: auto; opacity: 1; box-shadow: 0 0 15px #cc66ff; animation: glowBtn 2s infinite alternate; }
-.final-buttons a.btn-guide { background-color: #6600cc !important; }
+.final-buttons a.active { background-color: #0c0; pointer-events: auto; opacity: 1; box-shadow: 0 0 15px #0f0; animation: glowBtn 2s infinite alternate; }
+.final-buttons a.btn-guide { background-color: #06c !important; }
 .final-buttons a:hover { transform: scale(1.03); }
 
 @keyframes glowBtn {
-  0% { box-shadow: 0 0 10px #cc66ff; }
-  50% { box-shadow: 0 0 20px #ff99ff; }
-  100% { box-shadow: 0 0 10px #cc66ff; }
+  0% { box-shadow: 0 0 10px #0f0; }
+  50% { box-shadow: 0 0 20px #ff0; }
+  100% { box-shadow: 0 0 10px #0f0; }
 }
 
 @media (max-width: 480px) {
   .top-image-container {
     height: auto;
-    max-height: 40vh;
+    max-height: 40vh; /* أقصى ارتفاع في الهاتف */
   }
   .top-image-container img {
-    object-fit: contain;
+    object-fit: contain; /* يظهر كامل الصورة */
   }
 }
+
 
 /* popup نسخ الرابط */
 #copyPopup {
@@ -194,19 +203,18 @@ a { color: white; text-decoration: none; display: flex; align-items: center; wid
   bottom: 30px;
   left: 50%;
   transform: translateX(-50%);
-  background: rgba(204,51,255,0.9);
-  color: #000;
+  background: rgba(255,0,0,0.9);
+  color: #fff;
   padding: 12px 20px;
   border-radius: 10px;
   font-weight: bold;
-  box-shadow: 0 0 15px #ff99ff;
+  box-shadow: 0 0 15px #ff0;
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.5s;
   z-index: 9999;
 }
 </style>
-
 </head>
 <body>
   <div class="page-container">
@@ -223,80 +231,92 @@ a { color: white; text-decoration: none; display: flex; align-items: center; wid
 
     <div id="step1" class="step active">
       <a href="#" onclick="completeStep(1, 'https://www.youtube.com/@MRGAMESFF-k3q'); return false;">
-        <span>📺🔔 اضغط هنا وقم بالاشتراك في القناة هذه وتفعيل زر الجرس</span>
+        <span>📺🔔 اضغط هنا وقم بالاشتراك في القناة 1 وتفعيل زر الجرس</span>
         <span id="check1">➡️</span>
       </a>
     </div>
 
     <div id="step2" class="step">
-      <a href="#" onclick="completeStep(2); return false;">
-        <span>👍💬 اضغط هنا وقم بعمل لايك وتعليق مميز للفيديو الذي ستراه</span>
+      <a href="#" onclick="completeStep(2, 'https://www.youtube.com/@MRGAMESFFV2'); return false;">
+        <span>📺🔔 اضغط هنا وقم بالاشتراك في القناة 2 وتفعيل زر الجرس</span>
         <span id="check2">➡️</span>
+      </a>
+    </div>
+
+    <div id="step3" class="step">
+      <a href="#" onclick="completeStep(3); return false;">
+        <span>👍💬 اضغط هنا وقم بعمل لايك وتعليق مميز للفيديو الذي ستراه</span>
+        <span id="check3">➡️</span>
+      </a>
+    </div>
+
+    <div id="step4" class="step">
+      <a href="#" onclick="completeStep(4, 'https://www.youtube.com/@mohammed-vip0'); return false;">
+        <span>📺🔔 اضغط هنا وقم بالاشتراك في القناة 3 وتفعيل زر الجرس</span>
+        <span id="check4">➡️</span>
       </a>
     </div>
 
     <div class="final-section">
       <div id="finalMessage" class="final-message">❌ نفّذ الخطوات أولاً لكي يتم فتح روابط التحميل</div>
       <div class="final-buttons">
-        <a id="btnDownload" href="https://t.me/+a_s0LhGlX3IwMjQ0" onclick="goToDownload(); return false;">🔒 لتحميل اقوي ه$كر فري فاير جواهر مجانية + هيدشوت تلقائي + كشف اماكن اضغط هنا</a>
+        <a id="btnDownload" href="https://nitro-link.pro/XNXKrO" onclick="goToDownload(); return false;">🔒 لتحميل ملف ال apk الخاص بأقوي هكر فري فاير اضغط هنا
+</a>
       </div>
     </div>
   </div>
 
+  <!-- popup نسخ الرابط -->
   <div id="copyPopup">تم نسخ الرابط!</div>
 
   <script>
+    // باقي السكربت كما هو بدون تغيير أي وظائف
     document.getElementById("mainImage").addEventListener("contextmenu", function(e){ e.preventDefault(); });
 
     const STEP_EXPIRY_MS = 365 * 24 * 60 * 60 * 1000;
-    const step2Links = ["https://youtu.be/ZCxDvvvy8og"];
-    
-    // ==========================================
-    // هنا تم التعديل: تعريف مفتاح خاص لكل خطوة
-    // ==========================================
-    const STORAGE_KEYS = {
-        1: "MY_SITE_STEP_1_step1",  // مفتاح الخطوة الأولى
-        2: "MY_SITE_STEP_2_82382372737238232938"   // مفتاح الخطوة الثانية
-    };
+    const step3Links = ["https://youtu.be/ZCxDvvvy8og"];
+    const step3StorageKey = "step3States_v6237263623242424422442_page87326362626326637273727372";
+    const step4StorageKey = "step4States_v54566665_page55599955";
+    const stepsStateKey = "stepsState";
 
-    function isStateExpired(savedState) { 
-        if(!savedState.timestamp) return true; 
-        return Date.now() - savedState.timestamp > STEP_EXPIRY_MS; 
-    }
+    function isStateExpired(savedState) { if(!savedState.timestamp) return true; return Date.now() - savedState.timestamp > STEP_EXPIRY_MS; }
 
     window.onload = () => {
-      // قراءة كل خطوة بشكل منفصل
-      let step1Data = JSON.parse(localStorage.getItem(STORAGE_KEYS[1]) || "{}");
-      let step2Data = JSON.parse(localStorage.getItem(STORAGE_KEYS[2]) || "{}");
+      const savedState = JSON.parse(localStorage.getItem(stepsStateKey) || "{}");
+      const step3State = JSON.parse(localStorage.getItem(step3StorageKey) || "{}");
+      const step4State = JSON.parse(localStorage.getItem(step4StorageKey) || "{}");
 
-      // التحقق من انتهاء الصلاحية لكل خطوة
-      if(isStateExpired(step1Data)){ 
-          localStorage.removeItem(STORAGE_KEYS[1]); 
-          step1Data = {}; 
-      }
-      if(isStateExpired(step2Data)){ 
-          localStorage.removeItem(STORAGE_KEYS[2]); 
-          step2Data = {}; 
+      if(isStateExpired(savedState)){
+        localStorage.removeItem(stepsStateKey);
+        localStorage.removeItem(step3StorageKey);
+        localStorage.removeItem(step4StorageKey);
       }
 
-      // تطبيق الحالة على الواجهة
-      if(step1Data.completed){
-          document.getElementById("step1").classList.add("completed");
-          document.getElementById("check1").innerText="✅";
-          document.getElementById("step2").classList.add("active");
+      for(let i=1;i<=2;i++){
+        if(savedState["step"+i]){
+          document.getElementById("step"+i).classList.add("completed");
+          document.getElementById("check"+i).innerText="✅";
+          const nextStep=document.getElementById("step"+(i+1));
+          if(nextStep) nextStep.classList.add("active");
+        }
       }
-      
-      if(step2Data.completed){
-          document.getElementById("step2").classList.add("completed");
-          document.getElementById("check2").innerText="✅";
+
+      if(savedState.step2) document.getElementById("step3").classList.add("active");
+      if(step3State.completed){
+        document.getElementById("step3").classList.add("completed");
+        document.getElementById("check3").innerText="✅";
+        document.getElementById("step4").classList.add("active");
+      }
+      if(step4State.completed){
+        document.getElementById("step4").classList.add("completed");
+        document.getElementById("check4").innerText="✅";
       }
 
       unlockButtons();
       updateProgressBar();
 
-      // التمرير لأول خطوة غير مكتملة
       let firstIncomplete=null;
-      for(let i=1;i<=2;i++){
+      for(let i=1;i<=4;i++){
         if(!document.getElementById("step"+i).classList.contains("completed")){
           firstIncomplete=document.getElementById("step"+i);
           break;
@@ -305,96 +325,94 @@ a { color: white; text-decoration: none; display: flex; align-items: center; wid
       if(firstIncomplete){ setTimeout(()=>{ firstIncomplete.scrollIntoView({behavior:"smooth", block:"center"}); },600); }
     };
 
-    function saveSingleStep(step) {
-        // هذه الدالة تحفظ حالة خطوة واحدة فقط في مفتاحها الخاص
-        const data = { completed: true, timestamp: Date.now() };
-        localStorage.setItem(STORAGE_KEYS[step], JSON.stringify(data));
+    function saveStepState(step){
+      const current=JSON.parse(localStorage.getItem(stepsStateKey) || "{}");
+      current["step"+step]=true;
+      current.timestamp=Date.now();
+      localStorage.setItem(stepsStateKey, JSON.stringify(current));
     }
 
     function completeStep(step, url = null) {
-      const check = document.getElementById("check" + step);
-      const stepElement = document.getElementById("step" + step);
-      const alreadyCompleted = stepElement.classList.contains("completed");
+  const check = document.getElementById("check" + step);
+  const stepElement = document.getElementById("step" + step);
+  const alreadyCompleted = stepElement.classList.contains("completed");
 
-      // فتح الرابط (الخطوة 2 فيديو عشوائي، الخطوة 1 رابط مباشر)
-      if (step === 2) {
-        const selected = step2Links[Math.floor(Math.random() * step2Links.length)];
-        window.open(selected, "_blank");
-      } else if (url) {
-        window.open(url, "_blank");
-      }
+  if (step === 3) {
+    const selected = step3Links[Math.floor(Math.random() * step3Links.length)];
+    window.open(selected, "_blank");
+  } else if (url) {
+    window.open(url, "_blank");
+  }
 
-      if (alreadyCompleted) return;
+  if (alreadyCompleted) return;
 
-      check.innerHTML = '<span class="loading"></span>';
+  // عرض الـ spinner
+  check.innerHTML = '<span class="loading"></span>';
 
-      setTimeout(() => {
-        stepElement.classList.add("completed");
-        check.innerText = "✅";
+  // بعد 10 ثواني اكتمال الخطوة
+  setTimeout(() => {
+    stepElement.classList.add("completed");
+    check.innerText = "✅";
 
-        // حفظ الخطوة الحالية في مفتاحها الخاص
-        saveSingleStep(step);
+    let nextStep = null;
 
-        let nextStep = null;
-        if (step === 1) {
-            nextStep = document.getElementById("step2");
-            if (nextStep) nextStep.classList.add("active");
-        } 
-        
-        unlockButtons();
-        updateProgressBar();
-
-        if (nextStep) {
-          setTimeout(() => {
-            nextStep.scrollIntoView({ behavior: "smooth", block: "center" });
-          }, 500);
-        }
-      }, 10000); 
+    if (step === 3) {
+      localStorage.setItem(step3StorageKey, JSON.stringify({ completed: true, timestamp: Date.now() }));
+      nextStep = document.getElementById("step4");
+      if (nextStep) nextStep.classList.add("active");
+    } else if (step === 4) {
+      localStorage.setItem(step4StorageKey, JSON.stringify({ completed: true, timestamp: Date.now() }));
+    } else {
+      saveStepState(step);
+      nextStep = document.getElementById("step" + (step + 1));
+      if (nextStep) nextStep.classList.add("active");
     }
 
-    function unlockButtons(){
-      // التحقق يعتمد الآن على كلاسات HTML وليس على LocalStorage المجمع
-      const allCompleted = document.getElementById("step1").classList.contains("completed") &&
-                           document.getElementById("step2").classList.contains("completed");
+    unlockButtons();
+    updateProgressBar();
 
+    if (nextStep) {
+      setTimeout(() => {
+        nextStep.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 500);
+    }
+  }, 10000); // 10 ثواني
+}
+
+
+    function unlockButtons(){
+      const allCompleted=[1,2].every(i=>document.getElementById("step"+i).classList.contains("completed")) &&
+        document.getElementById("step3").classList.contains("completed") &&
+        document.getElementById("step4").classList.contains("completed");
       if(allCompleted){
         document.getElementById("finalMessage").innerText="✅ تم تنفيذ كل الخطوات بنجاح";
         document.getElementById("finalMessage").style.color="lime";
         document.getElementById("btnDownload").classList.add("active");
         setTimeout(()=>{ document.getElementById("btnDownload").scrollIntoView({behavior:"smooth", block:"center"}); },800);
-        
-       
-/*
- if(!document.getElementById("btnGuide")){
+        if(!document.getElementById("btnGuide")){
           const guideBtn=document.createElement("a");
           guideBtn.id="btnGuide";
-          guideBtn.href="https://youtu.be/Jlf555kfJMI";
+          guideBtn.href="https://youtu.be/eoIlZ921vdo";
           guideBtn.target="_blank";
           guideBtn.className="btn-guide active";
           guideBtn.innerText="❓ إذا واجهت أي مشكلة في التحميل اضغط هنا";
           document.querySelector(".final-buttons").appendChild(guideBtn);
           guideBtn.addEventListener("contextmenu", function(e){ e.preventDefault(); });
         }
-
-*/
-
-
-
-
       }
     }
-
-
 
     function updateProgressBar(){
       let done=0;
       if(document.getElementById("step1").classList.contains("completed")) done++;
       if(document.getElementById("step2").classList.contains("completed")) done++;
-      document.getElementById("progressBar").style.width=(done/2)*100+"%";
+      if(document.getElementById("step3").classList.contains("completed")) done++;
+      if(document.getElementById("step4").classList.contains("completed")) done++;
+      document.getElementById("progressBar").style.width=(done/4)*100+"%";
     }
 
-    for(let i=1;i<=2;i++){ document.getElementById("step"+i).addEventListener("contextmenu", function(e){ e.preventDefault(); }); }
-    function goToDownload(){ window.open("https://t.me/+a_s0LhGlX3IwMjQ0","_blank"); }
+    for(let i=1;i<=4;i++){ document.getElementById("step"+i).addEventListener("contextmenu", function(e){ e.preventDefault(); }); }
+    function goToDownload(){ window.open("https://nitro-link.pro/XNXKrO","_blank"); }
 
     const downloadBtn=document.getElementById("btnDownload");
     const copyPopup=document.getElementById("copyPopup");
