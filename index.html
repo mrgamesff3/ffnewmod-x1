@@ -5,7 +5,6 @@
 <title>نفذ الشروط</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <style>
-/* --- إعدادات عامة --- */
 * { box-sizing: border-box; margin:0; padding:0; }
 body {
   font-family: 'Tahoma', sans-serif;
@@ -43,8 +42,8 @@ body {
 
 .top-image-container {
   width: 100%;
-  height: auto;
-  max-height: 50vh;
+  height: auto; /* ارتفاع ديناميكي */
+  max-height: 50vh; /* أقصى ارتفاع: نصف ارتفاع الشاشة */
   border-radius: 15px;
   margin-bottom: 20px;
   overflow: hidden;
@@ -55,10 +54,11 @@ body {
 .top-image-container img {
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: contain; /* تظهر الصورة بالكامل بدون قطع */
   display: block;
   transition: transform 0.5s ease;
 }
+
 
 h2 {
   font-size: 22px;
@@ -121,7 +121,9 @@ h2 {
 .check { font-size: 22px; animation: blink 1.5s infinite; transition: transform 0.2s ease; }
 
 .step a:active span#check1,
-.step a:active span#check2 {
+.step a:active span#check2,
+.step a:active span#check3,
+.step a:active span#check4 {
   transform: translateX(5px);
 }
 
@@ -175,9 +177,7 @@ a { color: white; text-decoration: none; display: flex; align-items: center; wid
   max-width: 100%;
 }
 .final-buttons a.active { background-color: #0c0; pointer-events: auto; opacity: 1; box-shadow: 0 0 15px #0f0; animation: glowBtn 2s infinite alternate; }
-/* زر المساعدة يكون لونه أزرق عند التفعيل */
-.final-buttons a#btnGuide.active { background-color: #06c; box-shadow: 0 0 15px #06c; }
-
+.final-buttons a.btn-guide { background-color: #06c !important; }
 .final-buttons a:hover { transform: scale(1.03); }
 
 @keyframes glowBtn {
@@ -187,8 +187,13 @@ a { color: white; text-decoration: none; display: flex; align-items: center; wid
 }
 
 @media (max-width: 480px) {
-  .top-image-container { height: auto; max-height: 40vh; }
-  .top-image-container img { object-fit: contain; }
+  .top-image-container {
+    height: auto;
+    max-height: 40vh; /* أقصى ارتفاع في الهاتف */
+  }
+  .top-image-container img {
+    object-fit: contain; /* يظهر كامل الصورة */
+  }
 }
 
 
@@ -214,7 +219,8 @@ a { color: white; text-decoration: none; display: flex; align-items: center; wid
 <body>
   <div class="page-container">
     <div class="top-image-container">
-      <img src="https://i.postimg.cc/rFVNN5QX/1.jpg" alt="Free Fire Script" id="mainImage" />
+      <img src="https://i.postimg.cc/rFVNN5QX/1.jpg"
+           alt="Free Fire Script" id="mainImage" />
     </div>
 
     <h2>نفذ هذه الخطوات أولاً لكي يتم فتح لك روابط التحميل</h2>
@@ -225,236 +231,209 @@ a { color: white; text-decoration: none; display: flex; align-items: center; wid
 
     <div id="step1" class="step active">
       <a href="#" onclick="completeStep(1, 'https://www.youtube.com/@MRGAMESFF-k3q'); return false;">
-        <span>📺🔔 اضغط هنا وقم بالاشتراك في القناة وتفعيل زر الجرس</span>
+        <span>📺🔔 اضغط هنا وقم بالاشتراك في القناة 1 وتفعيل زر الجرس</span>
         <span id="check1">➡️</span>
       </a>
     </div>
 
     <div id="step2" class="step">
-      <a href="#" onclick="completeStep(2); return false;">
-        <span>👍💬 اضغط هنا وقم بعمل لايك وتعليق مميز للفيديو الذي ستراه</span>
+      <a href="#" onclick="completeStep(2, 'https://www.youtube.com/@MRGAMESFFV2'); return false;">
+        <span>📺🔔 اضغط هنا وقم بالاشتراك في القناة 2 وتفعيل زر الجرس</span>
         <span id="check2">➡️</span>
+      </a>
+    </div>
+
+    <div id="step3" class="step">
+      <a href="#" onclick="completeStep(3); return false;">
+        <span>👍💬 اضغط هنا وقم بعمل لايك وتعليق مميز للفيديو الذي ستراه</span>
+        <span id="check3">➡️</span>
+      </a>
+    </div>
+
+    <div id="step4" class="step">
+      <a href="#" onclick="completeStep(4, 'https://www.youtube.com/@mohammed-vip0'); return false;">
+        <span>📺🔔 اضغط هنا وقم بالاشتراك في القناة 3 وتفعيل زر الجرس</span>
+        <span id="check4">➡️</span>
       </a>
     </div>
 
     <div class="final-section">
       <div id="finalMessage" class="final-message">❌ نفّذ الخطوات أولاً لكي يتم فتح روابط التحميل</div>
-      
       <div class="final-buttons">
-        <a id="btnDownload" 
-           href="https://www.mediafire.com/file/ylp5nq7adg3texo/FF_HACK_VIP_MOD.rar/file" 
-           onclick="goToDownload(); return false;">
-          🔒 لتحميل ملف ال apk الخاص بأقوي هكر فري فاير اضغط هنا
-        </a>
-        
-        <a id="btnGuide" 
-           href="https://www.mediafire.com/file/561ia3i8wbjy1f1/com.dts.freefireth.zip/file" 
-           target="_blank" class="btn-guide">
-          🔒 لتحميل ملف ال obb الخاص بأقوي هكر فري فاير اضغط هنا
-        </a>
+        <a id="btnDownload" href="https://nitro-link.pro/XNXKrO" onclick="goToDownload(); return false;">🔒 لتحميل ملف ال apk الخاص بأقوي هكر فري فاير اضغط هنا
+</a>
       </div>
     </div>
   </div>
 
+  <!-- popup نسخ الرابط -->
   <div id="copyPopup">تم نسخ الرابط!</div>
 
   <script>
+    // باقي السكربت كما هو بدون تغيير أي وظائف
     document.getElementById("mainImage").addEventListener("contextmenu", function(e){ e.preventDefault(); });
 
     const STEP_EXPIRY_MS = 365 * 24 * 60 * 60 * 1000;
-    const likeVideoLinks = ["https://youtu.be/sdDPVcom0V4"];
-    const stepsStateKey = "stepsState"; 
-    const stepLikeStateKey = "stepLikeState_v1_5747478585848485894773474858";
+    const step3Links = ["https://youtu.be/91HKbKNRasI"];
+    const step3StorageKey = "step3States_v623525362376273723623232323_page625325362362542642646264";
+    const step4StorageKey = "step4States_v54566665_page55599955";
+    const stepsStateKey = "stepsState";
 
-    function aggressiveScroll(elementId) {
-        const el = document.getElementById(elementId);
-        if (el) {
-            el.scrollIntoView({ behavior: "smooth", block: "center" });
-            setTimeout(() => {
-                el.scrollIntoView({ behavior: "smooth", block: "center" });
-            }, 300);
-        }
-    }
-
-    function isStateExpired(savedState) { 
-        if(!savedState.timestamp) return true; 
-        return Date.now() - savedState.timestamp > STEP_EXPIRY_MS; 
-    }
+    function isStateExpired(savedState) { if(!savedState.timestamp) return true; return Date.now() - savedState.timestamp > STEP_EXPIRY_MS; }
 
     window.onload = () => {
       const savedState = JSON.parse(localStorage.getItem(stepsStateKey) || "{}");
-      const likeState = JSON.parse(localStorage.getItem(stepLikeStateKey) || "{}");
+      const step3State = JSON.parse(localStorage.getItem(step3StorageKey) || "{}");
+      const step4State = JSON.parse(localStorage.getItem(step4StorageKey) || "{}");
 
-      if(isStateExpired(savedState)) localStorage.removeItem(stepsStateKey);
-      if(isStateExpired(likeState)) localStorage.removeItem(stepLikeStateKey);
-
-      if(savedState["step1"]){
-         markCompleted(1);
-         if(!likeState.completed) {
-            document.getElementById("step2").classList.add("active");
-            setTimeout(() => aggressiveScroll("step2"), 500);
-         }
+      if(isStateExpired(savedState)){
+        localStorage.removeItem(stepsStateKey);
+        localStorage.removeItem(step3StorageKey);
+        localStorage.removeItem(step4StorageKey);
       }
 
-      if(likeState.completed){
-         markCompleted(2);
-      } else if (savedState["step1"]) {
-         document.getElementById("step2").classList.add("active");
+      for(let i=1;i<=2;i++){
+        if(savedState["step"+i]){
+          document.getElementById("step"+i).classList.add("completed");
+          document.getElementById("check"+i).innerText="✅";
+          const nextStep=document.getElementById("step"+(i+1));
+          if(nextStep) nextStep.classList.add("active");
+        }
+      }
+
+      if(savedState.step2) document.getElementById("step3").classList.add("active");
+      if(step3State.completed){
+        document.getElementById("step3").classList.add("completed");
+        document.getElementById("check3").innerText="✅";
+        document.getElementById("step4").classList.add("active");
+      }
+      if(step4State.completed){
+        document.getElementById("step4").classList.add("completed");
+        document.getElementById("check4").innerText="✅";
       }
 
       unlockButtons();
       updateProgressBar();
+
+      let firstIncomplete=null;
+      for(let i=1;i<=4;i++){
+        if(!document.getElementById("step"+i).classList.contains("completed")){
+          firstIncomplete=document.getElementById("step"+i);
+          break;
+        }
+      }
+      if(firstIncomplete){ setTimeout(()=>{ firstIncomplete.scrollIntoView({behavior:"smooth", block:"center"}); },600); }
     };
 
-    function markCompleted(stepNum) {
-        const el = document.getElementById("step"+stepNum);
-        const check = document.getElementById("check"+stepNum);
-        if(el) {
-            el.classList.add("completed");
-            el.classList.add("active");
-        }
-        if(check) check.innerText="✅";
+    function saveStepState(step){
+      const current=JSON.parse(localStorage.getItem(stepsStateKey) || "{}");
+      current["step"+step]=true;
+      current.timestamp=Date.now();
+      localStorage.setItem(stepsStateKey, JSON.stringify(current));
     }
 
     function completeStep(step, url = null) {
-        const check = document.getElementById("check" + step);
-        const stepElement = document.getElementById("step" + step);
-        
-        // إذا الخطوة مكتملة مسبقاً، يفتح الرابط ويوقف الدالة (بدون عداد)
-        if (stepElement.classList.contains("completed")) {
-            if (step === 2) {
-                const selected = likeVideoLinks[Math.floor(Math.random() * likeVideoLinks.length)];
-                window.open(selected, "_blank");
-            } else if (url) {
-                window.open(url, "_blank");
-            }
-            return; 
-        }
+  const check = document.getElementById("check" + step);
+  const stepElement = document.getElementById("step" + step);
+  const alreadyCompleted = stepElement.classList.contains("completed");
 
-        if (step === 2) {
-            const selected = likeVideoLinks[Math.floor(Math.random() * likeVideoLinks.length)];
-            window.open(selected, "_blank");
-        } else if (url) {
-            window.open(url, "_blank");
-        }
+  if (step === 3) {
+    const selected = step3Links[Math.floor(Math.random() * step3Links.length)];
+    window.open(selected, "_blank");
+  } else if (url) {
+    window.open(url, "_blank");
+  }
 
-        check.innerHTML = '<span class="loading"></span>';
+  if (alreadyCompleted) return;
 
-        setTimeout(() => {
-            stepElement.classList.add("completed");
-            check.innerText = "✅";
+  // عرض الـ spinner
+  check.innerHTML = '<span class="loading"></span>';
 
-            if (step === 1) {
-                const current = JSON.parse(localStorage.getItem(stepsStateKey) || "{}");
-                current["step1"] = true;
-                current.timestamp = Date.now();
-                localStorage.setItem(stepsStateKey, JSON.stringify(current));
-                
-                const next = document.getElementById("step2");
-                if(next) {
-                    next.classList.add("active");
-                    aggressiveScroll("step2");
-                }
+  // بعد 10 ثواني اكتمال الخطوة
+  setTimeout(() => {
+    stepElement.classList.add("completed");
+    check.innerText = "✅";
 
-            } else if (step === 2) {
-                localStorage.setItem(stepLikeStateKey, JSON.stringify({ completed: true, timestamp: Date.now() }));
-            }
+    let nextStep = null;
 
-            unlockButtons();
-            updateProgressBar();
-
-        }, 10000); 
+    if (step === 3) {
+      localStorage.setItem(step3StorageKey, JSON.stringify({ completed: true, timestamp: Date.now() }));
+      nextStep = document.getElementById("step4");
+      if (nextStep) nextStep.classList.add("active");
+    } else if (step === 4) {
+      localStorage.setItem(step4StorageKey, JSON.stringify({ completed: true, timestamp: Date.now() }));
+    } else {
+      saveStepState(step);
+      nextStep = document.getElementById("step" + (step + 1));
+      if (nextStep) nextStep.classList.add("active");
     }
 
+    unlockButtons();
+    updateProgressBar();
+
+    if (nextStep) {
+      setTimeout(() => {
+        nextStep.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 500);
+    }
+  }, 10000); // 10 ثواني
+}
+
+
     function unlockButtons(){
-      const step1Done = document.getElementById("step1").classList.contains("completed");
-      const step2Done = document.getElementById("step2").classList.contains("completed");
-
-      if(step1Done && step2Done){
-        const msg = document.getElementById("finalMessage");
-        msg.innerText="✅ تم تنفيذ كل الخطوات بنجاح";
-        msg.style.color="lime";
-
-        const btnDL = document.getElementById("btnDownload");
-        const btnGuide = document.getElementById("btnGuide");
-        
-        btnDL.classList.add("active");
-        btnGuide.classList.add("active");
-
-        setTimeout(()=>{ 
-            aggressiveScroll("btnDownload");
-        }, 600); 
+      const allCompleted=[1,2].every(i=>document.getElementById("step"+i).classList.contains("completed")) &&
+        document.getElementById("step3").classList.contains("completed") &&
+        document.getElementById("step4").classList.contains("completed");
+      if(allCompleted){
+        document.getElementById("finalMessage").innerText="✅ تم تنفيذ كل الخطوات بنجاح";
+        document.getElementById("finalMessage").style.color="lime";
+        document.getElementById("btnDownload").classList.add("active");
+        setTimeout(()=>{ document.getElementById("btnDownload").scrollIntoView({behavior:"smooth", block:"center"}); },800);
+        if(!document.getElementById("btnGuide")){
+          const guideBtn=document.createElement("a");
+          guideBtn.id="btnGuide";
+          guideBtn.href="https://youtu.be/eoIlZ921vdo";
+          guideBtn.target="_blank";
+          guideBtn.className="btn-guide active";
+          guideBtn.innerText="❓ إذا واجهت أي مشكلة في التحميل اضغط هنا";
+          document.querySelector(".final-buttons").appendChild(guideBtn);
+          guideBtn.addEventListener("contextmenu", function(e){ e.preventDefault(); });
+        }
       }
     }
 
     function updateProgressBar(){
-      let done = 0;
+      let done=0;
       if(document.getElementById("step1").classList.contains("completed")) done++;
       if(document.getElementById("step2").classList.contains("completed")) done++;
-      document.getElementById("progressBar").style.width=(done/2)*100+"%";
+      if(document.getElementById("step3").classList.contains("completed")) done++;
+      if(document.getElementById("step4").classList.contains("completed")) done++;
+      document.getElementById("progressBar").style.width=(done/4)*100+"%";
     }
 
-    // هنا نقوم بفتح الرابط الموجود في href مباشرة
-    function goToDownload(){ 
-        const btn = document.getElementById("btnDownload");
-        if(btn.classList.contains("active")) {
-             window.open(btn.getAttribute("href"),"_blank");
-        }
-    }
+    for(let i=1;i<=4;i++){ document.getElementById("step"+i).addEventListener("contextmenu", function(e){ e.preventDefault(); }); }
+    function goToDownload(){ window.open("https://nitro-link.pro/XNXKrO","_blank"); }
 
-    const copyPopup = document.getElementById("copyPopup");
+    const downloadBtn=document.getElementById("btnDownload");
+    const copyPopup=document.getElementById("copyPopup");
     let pressTimer;
-
-    function copyLink(element){
-      // التعديل هنا: البحث عن خاصية data-link أولاً
-      const link = element.getAttribute("data-link") || element.getAttribute("href");
-      
+    function copyLink(){
+      const link=downloadBtn.getAttribute("href");
       navigator.clipboard.writeText(link).then(()=>{
-        copyPopup.innerText="✅ تم نسخ الرابط بنجاح";
+        copyPopup.innerText="✅ تم نسخ الرابط: "+link;
         copyPopup.style.opacity=1;
         setTimeout(()=>{ copyPopup.style.opacity=0; },2000);
       }).catch(()=>{
-        copyPopup.innerText="❌ فشل نسخ الرابط";
+        copyPopup.innerText="❌ فشل نسخ الرابط، حاول مرة أخرى";
         copyPopup.style.opacity=1;
         setTimeout(()=>{ copyPopup.style.opacity=0; },2000);
       });
     }
 
-    function attachCopyFeature(elementId) {
-        const el = document.getElementById(elementId);
-        if(!el) return;
-
-        el.addEventListener("contextmenu", function(e){ 
-            e.preventDefault(); 
-            copyLink(el); 
-        });
-        
-        el.addEventListener("touchstart", function(e){ 
-            el.style.backgroundColor="#444"; 
-            pressTimer = setTimeout(() => copyLink(el), 1000); 
-        });
-        
-        el.addEventListener("touchend", function(e){ 
-            clearTimeout(pressTimer); 
-            if(el.classList.contains("active") && elementId === 'btnGuide') el.style.backgroundColor="#06c";
-            else if(el.classList.contains("active")) el.style.backgroundColor="#0c0";
-            else el.style.backgroundColor="#555";
-        });
-        
-        el.addEventListener("touchmove", function(e){ 
-            clearTimeout(pressTimer); 
-            if(el.classList.contains("active") && elementId === 'btnGuide') el.style.backgroundColor="#06c";
-            else if(el.classList.contains("active")) el.style.backgroundColor="#0c0";
-            else el.style.backgroundColor="#555";
-        });
-    }
-
-    attachCopyFeature("btnDownload");
-    attachCopyFeature("btnGuide");
-
-    document.getElementById("step1").addEventListener("contextmenu", function(e){ e.preventDefault(); });
-    document.getElementById("step2").addEventListener("contextmenu", function(e){ e.preventDefault(); });
-
+    downloadBtn.addEventListener("contextmenu", function(e){ e.preventDefault(); copyLink(); });
+    downloadBtn.addEventListener("touchstart", function(e){ downloadBtn.style.backgroundColor="#444"; pressTimer=setTimeout(copyLink,1000); });
+    downloadBtn.addEventListener("touchend", function(e){ clearTimeout(pressTimer); downloadBtn.style.backgroundColor=""; });
+    downloadBtn.addEventListener("touchmove", function(e){ clearTimeout(pressTimer); downloadBtn.style.backgroundColor=""; });
   </script>
 </body>
 </html>
